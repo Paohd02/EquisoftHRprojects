@@ -1,0 +1,2182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equisoft — Project Management</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   EQUISOFT PM — DESIGN SYSTEM
+   ============================================================ */
+:root {
+  --eq-navy:      #0C1B33;
+  --eq-blue:      #1A56DB;
+  --eq-blue-lt:   #3B82F6;
+  --eq-teal:      #0EA5B0;
+  --eq-gold:      #E8A020;
+  --eq-red:       #E03C3C;
+  --eq-green:     #22C55E;
+  --eq-orange:    #F97316;
+  --eq-surface:   #F4F6FA;
+  --eq-white:     #FFFFFF;
+  --eq-border:    #D9DEE8;
+  --eq-text:      #1A2340;
+  --eq-muted:     #6B7590;
+  --eq-shadow:    0 2px 12px rgba(12,27,51,0.10);
+  --eq-shadow-lg: 0 8px 32px rgba(12,27,51,0.14);
+  --radius:       10px;
+  --radius-lg:    16px;
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+  --sidebar-w:    240px;
+  --header-h:     64px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; font-family: var(--font-body); background: var(--eq-surface); color: var(--eq-text); font-size: 14px; }
+a { color: var(--eq-blue); text-decoration: none; }
+button { cursor: pointer; font-family: var(--font-body); }
+input, select, textarea { font-family: var(--font-body); }
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+#app { display: flex; height: 100vh; overflow: hidden; }
+
+/* SIDEBAR */
+#sidebar {
+  width: var(--sidebar-w);
+  background: var(--eq-navy);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow-y: auto;
+  z-index: 100;
+}
+.sidebar-logo {
+  padding: 22px 20px 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.sidebar-logo .brand {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--eq-white);
+  letter-spacing: -0.3px;
+}
+.sidebar-logo .brand span { color: var(--eq-teal); }
+.sidebar-logo .sub { font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 1.8px; text-transform: uppercase; margin-top: 2px; }
+
+.nav-section { padding: 16px 0 8px; }
+.nav-label { font-size: 10px; color: rgba(255,255,255,0.3); letter-spacing: 1.5px; text-transform: uppercase; padding: 0 20px 8px; }
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 20px;
+  color: rgba(255,255,255,0.6);
+  font-size: 13.5px; font-weight: 500;
+  cursor: pointer;
+  transition: all .15s;
+  border-left: 3px solid transparent;
+}
+.nav-item:hover { background: rgba(255,255,255,0.05); color: var(--eq-white); }
+.nav-item.active { background: rgba(26,86,219,0.2); color: var(--eq-white); border-left-color: var(--eq-blue-lt); }
+.nav-item svg { opacity: .7; flex-shrink: 0; }
+.nav-item.active svg { opacity: 1; }
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 16px 20px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  font-size: 11px; color: rgba(255,255,255,0.3);
+}
+.firebase-badge {
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 6px; padding: 7px 10px;
+  margin-bottom: 8px; cursor: pointer;
+  transition: background .15s;
+}
+.firebase-badge:hover { background: rgba(255,255,255,0.1); }
+.firebase-badge .dot { width:7px;height:7px;border-radius:50%;background:var(--eq-green); }
+.firebase-badge span { font-size:11px;color:rgba(255,255,255,.5); }
+
+/* MAIN AREA */
+#main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+/* TOPBAR */
+#topbar {
+  height: var(--header-h);
+  background: var(--eq-white);
+  border-bottom: 1px solid var(--eq-border);
+  display: flex; align-items: center;
+  padding: 0 28px;
+  gap: 16px;
+  flex-shrink: 0;
+}
+.topbar-title { font-family: var(--font-display); font-size: 20px; color: var(--eq-navy); flex: 1; }
+.topbar-title span { color: var(--eq-blue); }
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 16px; border-radius: 8px;
+  font-size: 13px; font-weight: 600;
+  border: none; transition: all .15s;
+}
+.btn-primary { background: var(--eq-blue); color: #fff; }
+.btn-primary:hover { background: #1648c0; }
+.btn-secondary { background: var(--eq-surface); color: var(--eq-text); border: 1px solid var(--eq-border); }
+.btn-secondary:hover { background: #e8ecf5; }
+.btn-ghost { background: transparent; color: var(--eq-muted); border: 1px solid var(--eq-border); }
+.btn-ghost:hover { background: var(--eq-surface); }
+.btn-danger { background: #fef2f2; color: var(--eq-red); border: 1px solid #fca5a5; }
+.btn-danger:hover { background: #fee2e2; }
+.btn-sm { padding: 5px 11px; font-size: 12px; }
+.btn-icon { padding: 7px; border-radius: 7px; }
+
+/* CONTENT */
+#content { flex: 1; overflow-y: auto; padding: 28px; }
+
+/* ============================================================
+   PAGES
+   ============================================================ */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ============================================================
+   PROJECTS PAGE
+   ============================================================ */
+.projects-header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+.projects-header h1 { font-family: var(--font-display); font-size: 26px; flex: 1; }
+
+.projects-filters {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.filter-chip {
+  padding: 5px 13px; border-radius: 20px; border: 1px solid var(--eq-border);
+  background: var(--eq-white); font-size: 12px; cursor: pointer; font-weight: 500;
+  transition: all .13s; color: var(--eq-muted);
+}
+.filter-chip:hover, .filter-chip.active { background: var(--eq-blue); color: #fff; border-color: var(--eq-blue); }
+
+.projects-grid { display: flex; flex-direction: column; gap: 12px; }
+
+.project-card {
+  background: var(--eq-white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--eq-border);
+  box-shadow: var(--eq-shadow);
+  overflow: hidden;
+  transition: box-shadow .15s;
+}
+.project-card:hover { box-shadow: var(--eq-shadow-lg); }
+
+.project-card-header {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 20px;
+  cursor: pointer;
+  user-select: none;
+}
+.project-card-header:hover { background: rgba(0,0,0,0.01); }
+.project-category-dot {
+  width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+}
+.project-name { font-size: 15px; font-weight: 600; flex: 1; }
+.project-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.badge {
+  display: inline-flex; align-items: center;
+  padding: 3px 10px; border-radius: 20px;
+  font-size: 11px; font-weight: 600; white-space: nowrap;
+}
+.badge-high    { background: #fee2e2; color: #b91c1c; }
+.badge-medium  { background: #fef3c7; color: #b45309; }
+.badge-low     { background: #dcfce7; color: #15803d; }
+.badge-unassigned { background: #f3f4f6; color: #6b7280; }
+.badge-completed   { background: #dcfce7; color: #15803d; }
+.badge-in-progress { background: #dbeafe; color: #1d4ed8; }
+.badge-on-hold     { background: #f3f4f6; color: #4b5563; }
+.badge-not-started { background: #f5f3ff; color: #6d28d9; }
+.badge-delayed     { background: #fee2e2; color: #b91c1c; }
+.badge-pending     { background: #fef3c7; color: #b45309; }
+.badge-comp        { background: #ede9fe; color: #6d28d9; }
+.badge-exp         { background: #fce7f3; color: #9d174d; }
+.badge-talent      { background: #d1fae5; color: #065f46; }
+.badge-learning    { background: #fef3c7; color: #92400e; }
+
+.progress-bar-wrap { flex: 1; max-width: 160px; }
+.progress-label { font-size: 11px; color: var(--eq-muted); margin-bottom: 3px; display: flex; justify-content: space-between; }
+.progress-bar { height: 5px; background: #e5e7eb; border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 3px; background: var(--eq-blue); transition: width .4s; }
+.progress-fill.pct-high { background: var(--eq-green); }
+.progress-fill.pct-mid  { background: var(--eq-blue); }
+.progress-fill.pct-low  { background: var(--eq-orange); }
+
+.chevron { transition: transform .2s; color: var(--eq-muted); }
+.project-card.expanded .chevron { transform: rotate(180deg); }
+
+.project-card-body { display: none; border-top: 1px solid var(--eq-border); padding: 20px; }
+.project-card.expanded .project-card-body { display: block; }
+
+.project-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.field-group label {
+  display: block; font-size: 11px; font-weight: 600;
+  color: var(--eq-muted); text-transform: uppercase;
+  letter-spacing: .8px; margin-bottom: 5px;
+}
+.field-group .val { font-size: 13.5px; font-weight: 500; }
+.field-input {
+  width: 100%; padding: 8px 10px; border-radius: 7px;
+  border: 1px solid var(--eq-border); font-size: 13px;
+  background: var(--eq-surface); transition: border-color .13s;
+  color: var(--eq-text);
+}
+.field-input:focus { outline: none; border-color: var(--eq-blue); background: #fff; }
+select.field-input { cursor: pointer; }
+textarea.field-input { resize: vertical; min-height: 70px; }
+
+/* ACTION ITEMS & NEXT STEPS */
+.section-title {
+  font-size: 13px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .8px; color: var(--eq-navy); margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-title::after { content:''; flex:1; height:1px; background: var(--eq-border); }
+
+.action-items-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.action-item-row {
+  background: var(--eq-surface);
+  border: 1px solid var(--eq-border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+.action-item-header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.action-item-header .ai-goal { font-weight: 600; font-size: 13.5px; flex: 1; min-width: 120px; }
+.action-item-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ai-progress-mini { font-size: 11px; color: var(--eq-muted); font-weight: 600; min-width: 36px; text-align: right; }
+.ai-expand-btn { background: none; border: none; color: var(--eq-muted); font-size: 11px; padding: 3px 8px; border-radius: 5px; }
+.ai-expand-btn:hover { background: var(--eq-border); color: var(--eq-text); }
+
+.next-steps-list { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--eq-border); display: none; }
+.action-item-row.ns-open .next-steps-list { display: block; }
+.ns-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 8px; border-radius: 7px;
+  background: var(--eq-white); margin-bottom: 6px;
+  border: 1px solid var(--eq-border); flex-wrap: wrap;
+}
+.ns-date { font-size: 11px; color: var(--eq-muted); min-width: 80px; }
+.ns-desc { flex: 1; font-size: 13px; }
+.ns-status { }
+
+.add-row-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: none; border: 1px dashed var(--eq-border);
+  color: var(--eq-muted); padding: 6px 12px; border-radius: 7px;
+  font-size: 12px; font-weight: 500; transition: all .13s;
+}
+.add-row-btn:hover { border-color: var(--eq-blue); color: var(--eq-blue); background: rgba(26,86,219,0.04); }
+
+/* ============================================================
+   KANBAN PAGE
+   ============================================================ */
+.kanban-filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; align-items: center; }
+.kanban-board { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 16px; min-height: calc(100vh - 220px); }
+.kanban-col {
+  flex: 0 0 280px;
+  background: var(--eq-white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--eq-border);
+  display: flex; flex-direction: column;
+  max-height: calc(100vh - 240px);
+}
+.kanban-col-header {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--eq-border);
+  display: flex; align-items: center; gap: 8px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  position: sticky; top: 0;
+}
+.kanban-col-header .col-title { font-size: 13px; font-weight: 700; flex: 1; }
+.kanban-col-header .col-count { font-size: 12px; font-weight: 700; background: var(--eq-surface); padding: 2px 8px; border-radius: 12px; color: var(--eq-muted); }
+.kanban-cards { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.kanban-card {
+  background: var(--eq-surface);
+  border: 1px solid var(--eq-border);
+  border-radius: var(--radius);
+  padding: 12px;
+  cursor: pointer;
+  transition: box-shadow .13s, transform .13s;
+}
+.kanban-card:hover { box-shadow: var(--eq-shadow); transform: translateY(-1px); }
+.kanban-card.delayed-card { border-left: 3px solid var(--eq-red); }
+.kanban-card .kc-title { font-size: 13.5px; font-weight: 600; margin-bottom: 6px; }
+.kanban-card .kc-project { font-size: 11px; color: var(--eq-muted); margin-bottom: 6px; }
+.kanban-card .kc-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.kanban-card .kc-deadline { font-size: 11px; color: var(--eq-muted); display: flex; align-items: center; gap: 3px; }
+.kanban-card.delayed-card .kc-deadline { color: var(--eq-red); font-weight: 600; }
+.ns-mini { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--eq-border); }
+.ns-mini-title { font-size: 10px; font-weight: 700; color: var(--eq-muted); text-transform: uppercase; letter-spacing: .7px; margin-bottom: 4px; }
+.ns-mini-item { font-size: 11px; color: var(--eq-text); padding: 2px 0; display: flex; gap: 6px; align-items: center; }
+
+/* ============================================================
+   DASHBOARD PAGE
+   ============================================================ */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  background: var(--eq-white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--eq-border);
+  padding: 20px;
+  box-shadow: var(--eq-shadow);
+  transition: transform .15s, box-shadow .15s;
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--eq-shadow-lg); }
+.stat-card .sc-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .8px; color: var(--eq-muted); margin-bottom: 8px; }
+.stat-card .sc-value { font-family: var(--font-display); font-size: 36px; color: var(--eq-navy); line-height: 1; }
+.stat-card .sc-sub { font-size: 12px; color: var(--eq-muted); margin-top: 6px; }
+.stat-card .sc-icon { float: right; opacity: .15; margin-top: -4px; }
+
+.dashboard-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+.dashboard-row.three { grid-template-columns: 1fr 1fr 1fr; }
+@media(max-width:900px){ .dashboard-row { grid-template-columns: 1fr; } .dashboard-row.three { grid-template-columns: 1fr; } }
+
+.chart-card {
+  background: var(--eq-white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--eq-border);
+  padding: 20px;
+  box-shadow: var(--eq-shadow);
+}
+.chart-card h3 { font-family: var(--font-display); font-size: 17px; margin-bottom: 16px; }
+.chart-card h3 span { color: var(--eq-blue); }
+
+/* Donut */
+.donut-wrap { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.donut-svg { flex-shrink: 0; }
+.donut-legend { display: flex; flex-direction: column; gap: 8px; }
+.legend-item { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.legend-val { font-weight: 700; margin-left: auto; padding-left: 12px; }
+
+/* Bar chart */
+.bar-chart { display: flex; align-items: flex-end; gap: 12px; height: 140px; padding-bottom: 24px; position: relative; }
+.bar-chart::after { content:''; position:absolute; bottom:24px; left:0; right:0; height:1px; background: var(--eq-border); }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+.bar-fill { width: 100%; max-width: 48px; border-radius: 4px 4px 0 0; transition: height .5s; }
+.bar-lbl { font-size: 10px; color: var(--eq-muted); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60px; }
+.bar-val { font-size: 11px; font-weight: 700; color: var(--eq-text); }
+
+/* Health list */
+.health-list { display: flex; flex-direction: column; gap: 10px; }
+.health-row { display: flex; align-items: center; gap: 12px; }
+.health-row .hr-label { flex: 1; font-size: 13.5px; font-weight: 500; }
+.health-row .hr-count { font-size: 20px; font-weight: 700; font-family: var(--font-display); min-width: 36px; text-align: right; }
+.health-row .hr-bar { flex: 2; height: 6px; background: var(--eq-surface); border-radius: 3px; overflow: hidden; }
+.health-row .hr-fill { height: 100%; border-radius: 3px; }
+.health-on-track  { background: var(--eq-green); }
+.health-at-risk   { background: var(--eq-orange); }
+.health-off-track { background: var(--eq-red); }
+.health-critical  { background: #7c3aed; }
+
+/* Team member chips */
+.team-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.team-chip { display: inline-flex; align-items: center; gap: 5px; background: var(--eq-surface); border: 1px solid var(--eq-border); border-radius: 20px; padding: 4px 10px; font-size: 12px; }
+.team-chip .avatar { width: 20px; height: 20px; border-radius: 50%; background: var(--eq-blue); color: #fff; font-size: 10px; font-weight: 700; display: grid; place-items: center; }
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(12,27,51,0.5);
+  z-index: 1000; display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity .2s;
+  backdrop-filter: blur(2px);
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--eq-white); border-radius: var(--radius-lg);
+  box-shadow: var(--eq-shadow-lg);
+  width: min(700px, 95vw);
+  max-height: 90vh; overflow-y: auto;
+  padding: 32px;
+  transform: translateY(20px); transition: transform .2s;
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+.modal-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 24px; }
+.modal-header h2 { font-family: var(--font-display); font-size: 22px; flex: 1; }
+.modal-close { background: none; border: none; color: var(--eq-muted); font-size: 22px; line-height: 1; padding: 4px; border-radius: 5px; }
+.modal-close:hover { background: var(--eq-surface); color: var(--eq-text); }
+.modal-section { margin-bottom: 20px; }
+.modal-section-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .9px; color: var(--eq-muted); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--eq-border); }
+.modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.modal-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+.modal-field label { display: block; font-size: 12px; font-weight: 600; color: var(--eq-muted); margin-bottom: 5px; }
+.modal-field.full { grid-column: 1/-1; }
+.modal-footer { display: flex; gap: 10px; justify-content: flex-end; padding-top: 16px; border-top: 1px solid var(--eq-border); }
+
+/* ============================================================
+   FIREBASE CONFIG MODAL
+   ============================================================ */
+.fb-config-hint { font-size: 12px; color: var(--eq-muted); margin-bottom: 16px; line-height: 1.6; }
+.fb-config-hint code { background: var(--eq-surface); padding: 1px 5px; border-radius: 3px; font-family: monospace; font-size: 11px; }
+.connection-status { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 13px; font-weight: 500; }
+.connection-status.connected { background: #dcfce7; color: #15803d; }
+.connection-status.disconnected { background: #fef3c7; color: #92400e; }
+.connection-status .dot { width: 8px; height: 8px; border-radius: 50%; }
+.connection-status.connected .dot { background: #16a34a; }
+.connection-status.disconnected .dot { background: #d97706; }
+
+/* ============================================================
+   EMPTY STATE
+   ============================================================ */
+.empty-state { text-align: center; padding: 60px 20px; }
+.empty-state svg { opacity: .2; margin-bottom: 16px; }
+.empty-state h3 { font-family: var(--font-display); font-size: 20px; color: var(--eq-navy); margin-bottom: 8px; }
+.empty-state p { font-size: 13px; color: var(--eq-muted); }
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+.flex { display: flex; }
+.gap-8 { gap: 8px; }
+.gap-12 { gap: 12px; }
+.align-center { align-items: center; }
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.mb-12 { margin-bottom: 12px; }
+.text-muted { color: var(--eq-muted); }
+.text-sm { font-size: 12px; }
+.hidden { display: none !important; }
+.w-full { width: 100%; }
+
+/* Color coding for categories */
+.cat-compensation       { background: #6d28d9; }
+.cat-employee-exp       { background: #db2777; }
+.cat-talent             { background: #059669; }
+.cat-learning           { background: #d97706; }
+
+/* Follow-up comments inside Next Steps */
+.ns-followups { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--eq-border); display: none; }
+.ns-row.fu-open .ns-followups { display: block; }
+.fu-timeline { position: relative; padding-left: 18px; }
+.fu-timeline::before { content:''; position:absolute; left:5px; top:0; bottom:0; width:2px; background: var(--eq-border); border-radius:2px; }
+.fu-item {
+  position: relative; margin-bottom: 10px;
+  background: var(--eq-white); border: 1px solid var(--eq-border);
+  border-radius: 8px; padding: 8px 10px;
+}
+.fu-item::before { content:''; position:absolute; left:-14px; top:12px; width:8px; height:8px; border-radius:50%; background: var(--eq-border); border: 2px solid var(--eq-white); }
+.fu-item.fu-completed::before { background: var(--eq-green); }
+.fu-item.fu-in-progress::before { background: var(--eq-blue); }
+.fu-item.fu-delayed::before { background: var(--eq-red); }
+.fu-item.fu-pending::before { background: var(--eq-gold); }
+.fu-item-header { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+.fu-date { font-size: 10px; color: var(--eq-muted); font-weight: 600; }
+.fu-text { font-size: 13px; line-height: 1.5; color: var(--eq-text); flex: 1; }
+.fu-actions { display: flex; gap: 4px; margin-left: auto; }
+.ns-progress-mini { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+.ns-progress-mini .progress-bar { flex: 1; height: 4px; }
+.ns-progress-mini span { font-size: 10px; color: var(--eq-muted); font-weight: 600; min-width: 28px; }
+.fu-toggle-btn { background: none; border: 1px solid var(--eq-border); border-radius: 5px; font-size: 10px; padding: 2px 7px; color: var(--eq-muted); cursor: pointer; transition: all .12s; white-space: nowrap; }
+.fu-toggle-btn:hover { border-color: var(--eq-blue); color: var(--eq-blue); }
+
+/* Dashboard priority filter chips */
+.dash-filter-bar {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 20px; padding: 14px 18px;
+  background: var(--eq-white); border: 1px solid var(--eq-border);
+  border-radius: var(--radius-lg); box-shadow: var(--eq-shadow);
+}
+.dash-filter-bar .filter-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--eq-muted); margin-right: 4px; }
+
+/* Category detail card */
+.cat-detail-card {
+  background: var(--eq-white); border-radius: var(--radius-lg);
+  border: 1px solid var(--eq-border); box-shadow: var(--eq-shadow);
+  margin-bottom: 20px; overflow: hidden;
+}
+.cat-detail-card-header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--eq-border);
+  cursor: pointer; user-select: none;
+}
+.cat-detail-card-header:hover { background: rgba(0,0,0,.01); }
+.cat-stripe { width: 4px; border-radius: 2px; align-self: stretch; flex-shrink: 0; min-height: 24px; }
+.cat-header-info { flex: 1; }
+.cat-header-info .cat-name { font-family: var(--font-display); font-size: 16px; }
+.cat-header-info .cat-meta { font-size: 11px; color: var(--eq-muted); margin-top: 2px; }
+.cat-header-stats { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.cat-stat { text-align: center; }
+.cat-stat .cs-val { font-family: var(--font-display); font-size: 20px; }
+.cat-stat .cs-lbl { font-size: 10px; color: var(--eq-muted); text-transform: uppercase; letter-spacing: .6px; }
+.cat-avg-bar { display: flex; align-items: center; gap: 8px; min-width: 140px; }
+.cat-avg-bar .progress-bar { flex: 1; height: 8px; }
+.cat-avg-bar .pct-text { font-size: 13px; font-weight: 700; min-width: 36px; text-align: right; }
+.cat-detail-body { display: none; }
+.cat-detail-card.cat-open .cat-detail-body { display: block; }
+.cat-detail-card .chevron { transition: transform .2s; color: var(--eq-muted); }
+.cat-detail-card.cat-open .chevron { transform: rotate(180deg); }
+
+/* Per-project rows inside category card */
+.proj-row-table { width: 100%; border-collapse: collapse; }
+.proj-row-table thead tr { background: var(--eq-surface); }
+.proj-row-table th { padding: 9px 16px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .7px; color: var(--eq-muted); text-align: left; border-bottom: 1px solid var(--eq-border); }
+.proj-row-table th:last-child { text-align: right; }
+.proj-row-table td { padding: 10px 16px; font-size: 13px; border-bottom: 1px solid var(--eq-border); vertical-align: middle; }
+.proj-row-table tr:last-child td { border-bottom: none; }
+.proj-row-table tr:hover td { background: rgba(0,0,0,.015); }
+.proj-row-name { font-weight: 600; }
+.proj-row-team { font-size: 11px; color: var(--eq-muted); margin-top: 2px; }
+.inline-bar { display: flex; align-items: center; gap: 8px; }
+.inline-bar .progress-bar { flex: 1; height: 7px; min-width: 80px; }
+.inline-bar .pct { font-size: 12px; font-weight: 700; min-width: 32px; text-align: right; }
+.health-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--eq-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #b0b8cc; }
+
+/* Animations */
+@keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+.project-card { animation: fadeIn .25s ease forwards; }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <nav id="sidebar">
+    <div class="sidebar-logo">
+      <div class="brand">Equi<span>soft</span></div>
+      <div class="sub">Project Management</div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-label">Main</div>
+      <div class="nav-item active" data-page="projects" onclick="showPage('projects')">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        Projects
+      </div>
+      <div class="nav-item" data-page="kanban" onclick="showPage('kanban')">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="6" height="20" rx="1"/><rect x="10" y="2" width="6" height="14" rx="1"/><rect x="18" y="2" width="4" height="10" rx="1"/></svg>
+        Kanban Board
+      </div>
+      <div class="nav-item" data-page="dashboard" onclick="showPage('dashboard')">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 10 10"/><path d="M12 12 7 7"/></svg>
+        Dashboard
+      </div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-label">Settings</div>
+      <div class="nav-item" onclick="openFirebaseModal()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        Firebase Config
+      </div>
+      <div class="nav-item" onclick="openGithubModal()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        GitHub Sync
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="firebase-badge" onclick="openFirebaseModal()">
+        <div class="dot" id="fb-status-dot"></div>
+        <span id="fb-status-text">Not connected</span>
+      </div>
+      <div>© 2025 Equisoft Inc.</div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <div id="main">
+    <div id="topbar">
+      <div class="topbar-title" id="topbar-title">Projects</div>
+      <button class="btn btn-secondary btn-sm" onclick="refreshDashboard()" id="refresh-btn" style="display:none">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+        Refresh
+      </button>
+      <button class="btn btn-primary" id="add-project-btn" onclick="openNewProjectModal()">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        New Project
+      </button>
+    </div>
+
+    <div id="content">
+
+      <!-- PROJECTS PAGE -->
+      <div id="page-projects" class="page active">
+        <div class="projects-header">
+          <h1>All Projects</h1>
+          <input type="text" class="field-input" style="max-width:220px" placeholder="🔍 Search projects…" oninput="filterProjects(this.value)">
+        </div>
+        <div class="projects-filters">
+          <span class="filter-chip active" onclick="setFilter('all',this)">All</span>
+          <span class="filter-chip" onclick="setFilter('Compensation',this)">Compensation</span>
+          <span class="filter-chip" onclick="setFilter('Employee Experience',this)">Employee Experience</span>
+          <span class="filter-chip" onclick="setFilter('Talent Acquisition',this)">Talent Acquisition</span>
+          <span class="filter-chip" onclick="setFilter('Learning and Development',this)">L&D</span>
+        </div>
+        <div id="projects-grid" class="projects-grid">
+          <div class="empty-state">
+            <svg width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            <h3>No projects yet</h3>
+            <p>Click "New Project" to get started.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- KANBAN PAGE -->
+      <div id="page-kanban" class="page">
+        <div class="projects-header">
+          <h1>Kanban Board — Action Items</h1>
+        </div>
+        <div class="kanban-filters">
+          <select class="field-input" style="max-width:180px" onchange="filterKanban('project', this.value)" id="kanban-project-filter">
+            <option value="">All Projects</option>
+          </select>
+          <select class="field-input" style="max-width:180px" onchange="filterKanban('category', this.value)">
+            <option value="">All Categories</option>
+            <option>Compensation</option>
+            <option>Employee Experience</option>
+            <option>Talent Acquisition</option>
+            <option>Learning and Development</option>
+          </select>
+        </div>
+        <div id="kanban-board" class="kanban-board"></div>
+      </div>
+
+      <!-- DASHBOARD PAGE -->
+      <div id="page-dashboard" class="page">
+        <div class="projects-header">
+          <h1>Project Dashboard</h1>
+        </div>
+        <div class="dash-filter-bar">
+          <span class="filter-label">Filter by Priority:</span>
+          <span class="filter-chip active" onclick="setDashPriority('all',this)">All</span>
+          <span class="filter-chip" onclick="setDashPriority('High',this)" style="--chip-active-bg:#E03C3C">High</span>
+          <span class="filter-chip" onclick="setDashPriority('Medium',this)" style="--chip-active-bg:#E8A020">Medium</span>
+          <span class="filter-chip" onclick="setDashPriority('Low',this)" style="--chip-active-bg:#22C55E">Low</span>
+          <span class="filter-chip" onclick="setDashPriority('Unassigned',this)" style="--chip-active-bg:#6b7280">Unassigned</span>
+        </div>
+        <div id="dashboard-content"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     MODALS
+     ============================================================ -->
+
+<!-- New / Edit Project Modal -->
+<div class="modal-overlay" id="modal-project">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modal-project-title">New Project</h2>
+      <button class="modal-close" onclick="closeModal('modal-project')">×</button>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-title">Project Details</div>
+      <div class="modal-grid">
+        <div class="modal-field full">
+          <label>Project Name *</label>
+          <input class="field-input" id="proj-name" placeholder="Enter project name">
+        </div>
+        <div class="modal-field">
+          <label>Category *</label>
+          <select class="field-input" id="proj-category">
+            <option value="">Select category…</option>
+            <option>Compensation</option>
+            <option>Employee Experience</option>
+            <option>Talent Acquisition</option>
+            <option>Learning and Development</option>
+          </select>
+        </div>
+        <div class="modal-field">
+          <label>Team Members</label>
+          <input class="field-input" id="proj-team" placeholder="Names separated by commas">
+        </div>
+        <div class="modal-field">
+          <label>Priority</label>
+          <select class="field-input" id="proj-priority">
+            <option value="">Select priority…</option>
+            <option>High</option>
+            <option>Medium</option>
+            <option>Low</option>
+          </select>
+        </div>
+        <div class="modal-field">
+          <label>Status</label>
+          <select class="field-input" id="proj-status">
+            <option value="">Select status…</option>
+            <option>Not Started</option>
+            <option>In Progress</option>
+            <option>On Hold</option>
+            <option>Completed</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-title">Dates</div>
+      <div class="modal-grid two">
+        <div class="modal-field">
+          <label>Target Start Date</label>
+          <input type="date" class="field-input" id="proj-target-start">
+        </div>
+        <div class="modal-field">
+          <label>Actual Start Date</label>
+          <input type="date" class="field-input" id="proj-actual-start">
+        </div>
+        <div class="modal-field">
+          <label>Target Due Date</label>
+          <input type="date" class="field-input" id="proj-target-due">
+        </div>
+        <div class="modal-field">
+          <label>Actual Completion Date</label>
+          <input type="date" class="field-input" id="proj-actual-completion">
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-title">Additional Comments</div>
+      <textarea class="field-input" id="proj-comments" rows="3" placeholder="Any notes or context…"></textarea>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-project')">Cancel</button>
+      <button class="btn btn-danger btn-sm" id="modal-delete-btn" onclick="deleteCurrentProject()" style="display:none">Delete Project</button>
+      <button class="btn btn-primary" onclick="saveProject()">Save Project</button>
+    </div>
+  </div>
+</div>
+
+<!-- Action Item Modal -->
+<div class="modal-overlay" id="modal-action">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modal-action-title">Action Item</h2>
+      <button class="modal-close" onclick="closeModal('modal-action')">×</button>
+    </div>
+    <div class="modal-section">
+      <div class="modal-grid">
+        <div class="modal-field full">
+          <label>Goal *</label>
+          <input class="field-input" id="ai-goal" placeholder="Describe the goal">
+        </div>
+        <div class="modal-field full">
+          <label>Deliverables</label>
+          <textarea class="field-input" id="ai-deliverables" rows="2" placeholder="List deliverables…"></textarea>
+        </div>
+        <div class="modal-field">
+          <label>Deadline</label>
+          <input type="date" class="field-input" id="ai-deadline">
+        </div>
+        <div class="modal-field">
+          <label>Status</label>
+          <select class="field-input" id="ai-status">
+            <option>Pending</option>
+            <option>In Progress</option>
+            <option>Delayed</option>
+            <option>Completed</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-action')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveActionItem()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Next Step Modal -->
+<div class="modal-overlay" id="modal-nextstep">
+  <div class="modal" style="max-width:560px">
+    <div class="modal-header">
+      <h2 id="modal-nextstep-title">Next Step</h2>
+      <button class="modal-close" onclick="closeModal('modal-nextstep')">×</button>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">Step Details</div>
+      <div class="modal-grid">
+        <div class="modal-field full">
+          <label>Description *</label>
+          <input class="field-input" id="ns-desc" placeholder="What needs to happen?">
+        </div>
+        <div class="modal-field">
+          <label>Date of Inclusion</label>
+          <input type="date" class="field-input" id="ns-date">
+        </div>
+        <div class="modal-field">
+          <label>Status <span style="font-size:10px;color:var(--eq-muted);font-weight:400">(auto if follow-ups added)</span></label>
+          <select class="field-input" id="ns-status">
+            <option>Pending</option>
+            <option>In Progress</option>
+            <option>Delayed</option>
+            <option>Completed</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Follow-up Comments Section (shown only when editing) -->
+    <div class="modal-section" id="ns-followup-section" style="display:none">
+      <div class="modal-section-title" style="display:flex;align-items:center;justify-content:space-between">
+        <span>Follow-up Comments</span>
+        <span id="ns-fu-progress-label" style="font-size:11px;color:var(--eq-muted);font-weight:400;text-transform:none;letter-spacing:0"></span>
+      </div>
+      <div id="ns-fu-progress-bar" style="margin-bottom:12px">
+        <div class="progress-bar" style="height:6px">
+          <div class="progress-fill" id="ns-fu-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div id="ns-followup-list" style="margin-bottom:12px"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input class="field-input" id="fu-new-text" placeholder="Add a follow-up comment…" style="flex:1;min-width:160px" onkeydown="if(event.key==='Enter')addFollowUpInModal()">
+        <select class="field-input" id="fu-new-status" style="max-width:130px">
+          <option>Pending</option>
+          <option>In Progress</option>
+          <option>Delayed</option>
+          <option>Completed</option>
+        </select>
+        <button class="btn btn-primary btn-sm" onclick="addFollowUpInModal()">+ Add</button>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-nextstep')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveNextStep()">Save Next Step</button>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase Config Modal -->
+<div class="modal-overlay" id="modal-firebase">
+  <div class="modal" style="max-width:540px">
+    <div class="modal-header">
+      <h2>Firebase Configuration</h2>
+      <button class="modal-close" onclick="closeModal('modal-firebase')">×</button>
+    </div>
+    <div id="fb-connection-status" class="connection-status disconnected">
+      <div class="dot"></div>
+      <span id="fb-conn-text">Not connected — using local storage</span>
+    </div>
+    <p class="fb-config-hint">
+      Paste your Firebase project credentials below to enable cloud sync and persistence. Find these in your Firebase Console → Project Settings → Your Apps → Web app config.
+    </p>
+    <div class="modal-grid">
+      <div class="modal-field full">
+        <label>API Key</label>
+        <input class="field-input" id="fb-apikey" placeholder="AIza…">
+      </div>
+      <div class="modal-field full">
+        <label>Auth Domain</label>
+        <input class="field-input" id="fb-authdomain" placeholder="your-project.firebaseapp.com">
+      </div>
+      <div class="modal-field full">
+        <label>Project ID</label>
+        <input class="field-input" id="fb-projectid" placeholder="your-project-id">
+      </div>
+      <div class="modal-field">
+        <label>Storage Bucket</label>
+        <input class="field-input" id="fb-storagebucket" placeholder="your-project.appspot.com">
+      </div>
+      <div class="modal-field">
+        <label>Messaging Sender ID</label>
+        <input class="field-input" id="fb-senderid" placeholder="123456789">
+      </div>
+      <div class="modal-field full">
+        <label>App ID</label>
+        <input class="field-input" id="fb-appid" placeholder="1:123:web:abc">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-firebase')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveFirebaseConfig()">Connect to Firebase</button>
+    </div>
+  </div>
+</div>
+
+<!-- GitHub Modal -->
+<div class="modal-overlay" id="modal-github">
+  <div class="modal" style="max-width:480px">
+    <div class="modal-header">
+      <h2>GitHub Sync</h2>
+      <button class="modal-close" onclick="closeModal('modal-github')">×</button>
+    </div>
+    <p class="fb-config-hint">
+      Export your project data to a GitHub Gist or repository for backup and version control.
+    </p>
+    <div class="modal-grid">
+      <div class="modal-field full">
+        <label>GitHub Personal Access Token</label>
+        <input class="field-input" id="gh-token" placeholder="ghp_…" type="password">
+      </div>
+      <div class="modal-field full">
+        <label>Gist Description</label>
+        <input class="field-input" id="gh-gist-desc" value="Equisoft PM Data Export">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-github')">Cancel</button>
+      <button class="btn btn-primary" onclick="syncToGithub()">Export to GitHub Gist</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     FIREBASE SDK
+     ============================================================ -->
+<script type="module">
+  // Dynamic Firebase loading
+  window._firebaseModules = {};
+  window.loadFirebase = async (config) => {
+    try {
+      const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js');
+      const { getFirestore, collection, getDocs, doc, setDoc, deleteDoc, onSnapshot } =
+        await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js');
+      const app = initializeApp(config, 'equisoft-pm');
+      const db = getFirestore(app);
+      window._fb = { db, collection, getDocs, doc, setDoc, deleteDoc, onSnapshot };
+      return true;
+    } catch(e) {
+      console.error('Firebase load error', e);
+      return false;
+    }
+  };
+</script>
+
+<script>
+// ============================================================
+// DATA STORE
+// ============================================================
+const STORAGE_KEY = 'equisoft_pm_v2';
+let state = {
+  projects: [],
+  firebaseConfig: null,
+  githubToken: null,
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) state = { ...state, ...JSON.parse(raw) };
+  } catch(e) {}
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  if (window._fb) syncFirestore();
+}
+
+async function syncFirestore() {
+  if (!window._fb) return;
+  const { db, doc, setDoc, collection } = window._fb;
+  for (const p of state.projects) {
+    await setDoc(doc(db, 'projects', p.id), p);
+  }
+}
+
+async function loadFromFirestore() {
+  if (!window._fb) return;
+  const { db, collection, getDocs } = window._fb;
+  const snap = await getDocs(collection(db, 'projects'));
+  state.projects = [];
+  snap.forEach(d => state.projects.push(d.data()));
+  saveState();
+  renderProjects();
+  renderKanban();
+  renderDashboard();
+}
+
+// ============================================================
+// UTILITIES
+// ============================================================
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+function today() { return new Date().toISOString().split('T')[0]; }
+
+function isExpired(dateStr) {
+  if (!dateStr) return false;
+  return new Date(dateStr) < new Date(today());
+}
+
+function fmtDate(d) {
+  if (!d) return '—';
+  const dt = new Date(d + 'T00:00:00');
+  return dt.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+}
+
+function categoryColor(cat) {
+  const map = {
+    'Compensation': '#6d28d9',
+    'Employee Experience': '#db2777',
+    'Talent Acquisition': '#059669',
+    'Learning and Development': '#d97706',
+  };
+  return map[cat] || '#6b7280';
+}
+
+function categoryBadgeClass(cat) {
+  const map = {
+    'Compensation': 'badge-comp',
+    'Employee Experience': 'badge-exp',
+    'Talent Acquisition': 'badge-talent',
+    'Learning and Development': 'badge-learning',
+  };
+  return map[cat] || '';
+}
+
+function priorityBadgeClass(p) {
+  return { High: 'badge-high', Medium: 'badge-medium', Low: 'badge-low' }[p] || 'badge-unassigned';
+}
+
+function statusBadgeClass(s) {
+  const m = {
+    'Completed': 'badge-completed',
+    'In Progress': 'badge-in-progress',
+    'On Hold': 'badge-on-hold',
+    'Not Started': 'badge-not-started',
+    'Delayed': 'badge-delayed',
+    'Pending': 'badge-pending',
+  };
+  return m[s] || '';
+}
+
+// Compute action item progress from its next steps (which use follow-up comments)
+function computeAIProgress(ai) {
+  if (!ai.nextSteps || !ai.nextSteps.length) {
+    return ai.status === 'Completed' ? 100 : 0;
+  }
+  const sum = ai.nextSteps.reduce((acc, ns) => acc + computeNSProgress(ns), 0);
+  return Math.round(sum / ai.nextSteps.length);
+}
+
+// Compute next step progress from its follow-up comments
+function computeNSProgress(ns) {
+  const fus = ns.followUps || [];
+  if (!fus.length) return ns.status === 'Completed' ? 100 : 0;
+  const done = fus.filter(f=>f.status==='Completed').length;
+  return Math.round((done / fus.length) * 100);
+}
+
+// Compute project progress from action items
+function computeProjectProgress(proj) {
+  if (!proj.actionItems || !proj.actionItems.length) return 0;
+  const sum = proj.actionItems.reduce((acc, ai) => acc + computeAIProgress(ai), 0);
+  return Math.round(sum / proj.actionItems.length);
+}
+
+// Auto-mark delayed action items
+function checkDelayed(proj) {
+  if (!proj.actionItems) return;
+  proj.actionItems.forEach(ai => {
+    if (ai.deadline && isExpired(ai.deadline) && ai.status !== 'Completed') {
+      ai.status = 'Delayed';
+    }
+  });
+}
+
+// ============================================================
+// PAGE NAVIGATION
+// ============================================================
+let currentPage = 'projects';
+let currentFilter = 'all';
+let searchQuery = '';
+
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelector(`[data-page="${page}"]`).classList.add('active');
+  currentPage = page;
+  const titles = { projects: 'Projects', kanban: 'Kanban Board', dashboard: 'Dashboard' };
+  document.getElementById('topbar-title').textContent = titles[page];
+  document.getElementById('add-project-btn').style.display = page === 'projects' ? '' : 'none';
+  document.getElementById('refresh-btn').style.display = page === 'dashboard' ? '' : 'none';
+  if (page === 'kanban') { renderKanban(); updateKanbanFilters(); }
+  if (page === 'dashboard') renderDashboard();
+}
+
+// ============================================================
+// PROJECT MODAL
+// ============================================================
+let editingProjectId = null;
+
+function openNewProjectModal() {
+  editingProjectId = null;
+  document.getElementById('modal-project-title').textContent = 'New Project';
+  document.getElementById('modal-delete-btn').style.display = 'none';
+  ['proj-name','proj-team','proj-comments'].forEach(id => document.getElementById(id).value = '');
+  ['proj-category','proj-priority','proj-status'].forEach(id => document.getElementById(id).value = '');
+  ['proj-target-start','proj-actual-start','proj-target-due','proj-actual-completion'].forEach(id => document.getElementById(id).value = '');
+  openModal('modal-project');
+}
+
+function openEditProjectModal(projId) {
+  const proj = state.projects.find(p => p.id === projId);
+  if (!proj) return;
+  editingProjectId = projId;
+  document.getElementById('modal-project-title').textContent = 'Edit Project';
+  document.getElementById('modal-delete-btn').style.display = '';
+  document.getElementById('proj-name').value = proj.name || '';
+  document.getElementById('proj-category').value = proj.category || '';
+  document.getElementById('proj-team').value = (proj.teamMembers || []).join(', ');
+  document.getElementById('proj-priority').value = proj.priority || '';
+  document.getElementById('proj-status').value = proj.status || '';
+  document.getElementById('proj-target-start').value = proj.targetStart || '';
+  document.getElementById('proj-actual-start').value = proj.actualStart || '';
+  document.getElementById('proj-target-due').value = proj.targetDue || '';
+  document.getElementById('proj-actual-completion').value = proj.actualCompletion || '';
+  document.getElementById('proj-comments').value = proj.comments || '';
+  openModal('modal-project');
+}
+
+function saveProject() {
+  const name = document.getElementById('proj-name').value.trim();
+  if (!name) { alert('Project name is required.'); return; }
+  const proj = {
+    id: editingProjectId || uid(),
+    name,
+    category: document.getElementById('proj-category').value,
+    teamMembers: document.getElementById('proj-team').value.split(',').map(s=>s.trim()).filter(Boolean),
+    priority: document.getElementById('proj-priority').value,
+    status: document.getElementById('proj-status').value,
+    targetStart: document.getElementById('proj-target-start').value,
+    actualStart: document.getElementById('proj-actual-start').value,
+    targetDue: document.getElementById('proj-target-due').value,
+    actualCompletion: document.getElementById('proj-actual-completion').value,
+    comments: document.getElementById('proj-comments').value,
+    actionItems: editingProjectId ? (state.projects.find(p=>p.id===editingProjectId)||{}).actionItems || [] : [],
+    createdAt: editingProjectId ? undefined : Date.now(),
+  };
+  if (!editingProjectId) {
+    proj.createdAt = Date.now();
+    state.projects.unshift(proj);
+  } else {
+    const idx = state.projects.findIndex(p=>p.id===editingProjectId);
+    state.projects[idx] = { ...state.projects[idx], ...proj };
+  }
+  saveState();
+  closeModal('modal-project');
+  renderProjects();
+}
+
+function deleteCurrentProject() {
+  if (!editingProjectId) return;
+  if (!confirm('Delete this project and all its data?')) return;
+  state.projects = state.projects.filter(p => p.id !== editingProjectId);
+  if (window._fb) {
+    const { db, doc, deleteDoc } = window._fb;
+    deleteDoc(doc(db, 'projects', editingProjectId));
+  }
+  saveState();
+  closeModal('modal-project');
+  renderProjects();
+}
+
+// ============================================================
+// ACTION ITEMS
+// ============================================================
+let editingProjectForAI = null;
+let editingAIId = null;
+
+function openNewAIModal(projId) {
+  editingProjectForAI = projId;
+  editingAIId = null;
+  document.getElementById('modal-action-title').textContent = 'New Action Item';
+  document.getElementById('ai-goal').value = '';
+  document.getElementById('ai-deliverables').value = '';
+  document.getElementById('ai-deadline').value = '';
+  document.getElementById('ai-status').value = 'Pending';
+  openModal('modal-action');
+}
+
+function openEditAIModal(projId, aiId) {
+  const proj = state.projects.find(p=>p.id===projId);
+  const ai = proj?.actionItems?.find(a=>a.id===aiId);
+  if (!ai) return;
+  editingProjectForAI = projId;
+  editingAIId = aiId;
+  document.getElementById('modal-action-title').textContent = 'Edit Action Item';
+  document.getElementById('ai-goal').value = ai.goal || '';
+  document.getElementById('ai-deliverables').value = ai.deliverables || '';
+  document.getElementById('ai-deadline').value = ai.deadline || '';
+  document.getElementById('ai-status').value = ai.status || 'Pending';
+  openModal('modal-action');
+}
+
+function saveActionItem() {
+  const goal = document.getElementById('ai-goal').value.trim();
+  if (!goal) { alert('Goal is required.'); return; }
+  const proj = state.projects.find(p=>p.id===editingProjectForAI);
+  if (!proj) return;
+  if (!proj.actionItems) proj.actionItems = [];
+  const item = {
+    id: editingAIId || uid(),
+    goal,
+    deliverables: document.getElementById('ai-deliverables').value,
+    deadline: document.getElementById('ai-deadline').value,
+    status: document.getElementById('ai-status').value,
+    nextSteps: editingAIId ? (proj.actionItems.find(a=>a.id===editingAIId)||{}).nextSteps || [] : [],
+  };
+  if (!editingAIId) {
+    proj.actionItems.push(item);
+  } else {
+    const idx = proj.actionItems.findIndex(a=>a.id===editingAIId);
+    proj.actionItems[idx] = { ...proj.actionItems[idx], ...item };
+  }
+  saveState();
+  closeModal('modal-action');
+  renderProjects();
+}
+
+// ============================================================
+// NEXT STEPS
+// ============================================================
+let editingProjForNS = null;
+let editingAIForNS = null;
+let editingNSId = null;
+let modalFollowUps = []; // working copy of follow-ups in modal
+
+function openNewNSModal(projId, aiId) {
+  editingProjForNS = projId;
+  editingAIForNS = aiId;
+  editingNSId = null;
+  modalFollowUps = [];
+  document.getElementById('modal-nextstep-title').textContent = 'New Next Step';
+  document.getElementById('ns-desc').value = '';
+  document.getElementById('ns-date').value = today();
+  document.getElementById('ns-status').value = 'Pending';
+  document.getElementById('ns-followup-section').style.display = 'none';
+  document.getElementById('fu-new-text').value = '';
+  document.getElementById('fu-new-status').value = 'Pending';
+  openModal('modal-nextstep');
+}
+
+function openEditNSModal(projId, aiId, nsId) {
+  const proj = state.projects.find(p=>p.id===projId);
+  const ai = proj?.actionItems?.find(a=>a.id===aiId);
+  const ns = ai?.nextSteps?.find(n=>n.id===nsId);
+  if (!ns) return;
+  editingProjForNS = projId; editingAIForNS = aiId; editingNSId = nsId;
+  modalFollowUps = JSON.parse(JSON.stringify(ns.followUps || []));
+  document.getElementById('modal-nextstep-title').textContent = 'Edit Next Step';
+  document.getElementById('ns-desc').value = ns.desc || '';
+  document.getElementById('ns-date').value = ns.date || '';
+  document.getElementById('ns-status').value = ns.status || 'Pending';
+  document.getElementById('ns-followup-section').style.display = '';
+  document.getElementById('fu-new-text').value = '';
+  document.getElementById('fu-new-status').value = 'Pending';
+  renderFollowUpsInModal();
+  openModal('modal-nextstep');
+}
+
+function addFollowUpInModal() {
+  const text = document.getElementById('fu-new-text').value.trim();
+  if (!text) return;
+  modalFollowUps.push({
+    id: uid(),
+    text,
+    date: today(),
+    status: document.getElementById('fu-new-status').value
+  });
+  document.getElementById('fu-new-text').value = '';
+  document.getElementById('fu-new-status').value = 'Pending';
+  renderFollowUpsInModal();
+  // show the section if it was a new step (just added first follow-up)
+  document.getElementById('ns-followup-section').style.display = '';
+}
+
+function updateFollowUpStatus(fuId, newStatus) {
+  const fu = modalFollowUps.find(f=>f.id===fuId);
+  if (fu) { fu.status = newStatus; renderFollowUpsInModal(); }
+}
+
+function deleteFollowUpInModal(fuId) {
+  modalFollowUps = modalFollowUps.filter(f=>f.id!==fuId);
+  renderFollowUpsInModal();
+}
+
+function renderFollowUpsInModal() {
+  const list = document.getElementById('ns-followup-list');
+  const total = modalFollowUps.length;
+  const done = modalFollowUps.filter(f=>f.status==='Completed').length;
+  const pct = total ? Math.round((done/total)*100) : 0;
+
+  // Update progress bar
+  const fill = document.getElementById('ns-fu-fill');
+  const label = document.getElementById('ns-fu-progress-label');
+  if (fill) { fill.style.width = pct + '%'; fill.style.background = pct===100 ? 'var(--eq-green)' : pct>50 ? 'var(--eq-blue)' : 'var(--eq-orange)'; }
+  if (label) label.textContent = total ? `${done}/${total} completed · ${pct}%` : '';
+
+  // Auto-update status selector based on follow-ups
+  if (total > 0) {
+    const sel = document.getElementById('ns-status');
+    if (pct === 100) sel.value = 'Completed';
+    else if (pct > 0) sel.value = 'In Progress';
+    else if (modalFollowUps.some(f=>f.status==='Delayed')) sel.value = 'Delayed';
+    else sel.value = 'Pending';
+  }
+
+  if (!list) return;
+  if (!total) {
+    list.innerHTML = '<p style="font-size:12px;color:var(--eq-muted);margin-bottom:6px">No follow-up comments yet. Add one below.</p>';
+    return;
+  }
+  list.innerHTML = modalFollowUps.map((fu, i) => `
+  <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;padding:8px 10px;background:var(--eq-surface);border:1px solid var(--eq-border);border-radius:8px;border-left:3px solid ${fuStatusColor(fu.status)}">
+    <div style="flex:1;min-width:0">
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;flex-wrap:wrap">
+        <span style="font-size:10px;color:var(--eq-muted);font-weight:600">#${i+1} · ${fmtDate(fu.date)}</span>
+        <span class="badge ${statusBadgeClass(fu.status)}" style="font-size:10px">${fu.status}</span>
+      </div>
+      <div style="font-size:13px;color:var(--eq-text)">${escHtml(fu.text)}</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4px;flex-shrink:0">
+      <select style="font-size:11px;padding:2px 5px;border-radius:5px;border:1px solid var(--eq-border);background:var(--eq-white);cursor:pointer;color:var(--eq-text)" onchange="updateFollowUpStatus('${fu.id}',this.value)">
+        ${['Pending','In Progress','Delayed','Completed'].map(s=>`<option ${fu.status===s?'selected':''}>${s}</option>`).join('')}
+      </select>
+      <button class="btn btn-danger btn-sm" style="font-size:10px;padding:2px 6px" onclick="deleteFollowUpInModal('${fu.id}')">✕</button>
+    </div>
+  </div>`).join('');
+}
+
+function fuStatusColor(status) {
+  return { 'Completed':'var(--eq-green)', 'In Progress':'var(--eq-blue)', 'Delayed':'var(--eq-red)', 'Pending':'var(--eq-gold)' }[status] || 'var(--eq-border)';
+}
+
+function saveNextStep() {
+  const desc = document.getElementById('ns-desc').value.trim();
+  if (!desc) { alert('Description is required.'); return; }
+  const proj = state.projects.find(p=>p.id===editingProjForNS);
+  const ai = proj?.actionItems?.find(a=>a.id===editingAIForNS);
+  if (!ai) return;
+  if (!ai.nextSteps) ai.nextSteps = [];
+
+  // If follow-ups exist, show the section for new steps too
+  const fuList = [...modalFollowUps];
+  const ns = {
+    id: editingNSId || uid(),
+    desc,
+    date: document.getElementById('ns-date').value,
+    status: document.getElementById('ns-status').value,
+    followUps: fuList,
+  };
+  if (!editingNSId) {
+    ai.nextSteps.push(ns);
+  } else {
+    const idx = ai.nextSteps.findIndex(n=>n.id===editingNSId);
+    ai.nextSteps[idx] = ns;
+  }
+  saveState();
+  closeModal('modal-nextstep');
+  renderProjects();
+}
+
+function deleteNextStep(projId, aiId, nsId) {
+  const proj = state.projects.find(p=>p.id===projId);
+  const ai = proj?.actionItems?.find(a=>a.id===aiId);
+  if (!ai) return;
+  ai.nextSteps = ai.nextSteps.filter(n=>n.id!==nsId);
+  saveState();
+  renderProjects();
+}
+
+function deleteActionItem(projId, aiId) {
+  const proj = state.projects.find(p=>p.id===projId);
+  if (!proj) return;
+  proj.actionItems = (proj.actionItems||[]).filter(a=>a.id!==aiId);
+  saveState();
+  renderProjects();
+}
+
+// ============================================================
+// RENDER PROJECTS
+// ============================================================
+function setFilter(val, el) {
+  currentFilter = val;
+  document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  renderProjects();
+}
+
+function filterProjects(q) {
+  searchQuery = q.toLowerCase();
+  renderProjects();
+}
+
+function renderProjects() {
+  const grid = document.getElementById('projects-grid');
+  let list = [...state.projects];
+  list.forEach(checkDelayed);
+  if (currentFilter !== 'all') list = list.filter(p=>p.category===currentFilter);
+  if (searchQuery) list = list.filter(p=>p.name.toLowerCase().includes(searchQuery));
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty-state">
+      <svg width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      <h3>No projects found</h3>
+      <p>Try adjusting filters or add a new project.</p>
+    </div>`;
+    return;
+  }
+  grid.innerHTML = list.map(proj => renderProjectCard(proj)).join('');
+}
+
+function renderProjectCard(proj) {
+  const pct = computeProjectProgress(proj);
+  const fillClass = pct >= 75 ? 'pct-high' : pct >= 40 ? 'pct-mid' : 'pct-low';
+  const catColor = categoryColor(proj.category);
+  const isExpanded = document.querySelector(`[data-proj-expand="${proj.id}"]`)?.closest('.project-card')?.classList.contains('expanded') || false;
+
+  const aiHtml = (proj.actionItems||[]).map(ai => renderActionItem(proj.id, ai)).join('');
+
+  const teamHtml = (proj.teamMembers||[]).map(m => {
+    const initials = m.split(' ').map(w=>w[0]||'').join('').toUpperCase().slice(0,2);
+    return `<div class="team-chip"><div class="avatar">${initials}</div>${m}</div>`;
+  }).join('');
+
+  return `
+  <div class="project-card" id="pcard-${proj.id}">
+    <div class="project-card-header" onclick="toggleProject('${proj.id}')">
+      <div class="project-category-dot" style="background:${catColor}"></div>
+      <div class="project-name">${escHtml(proj.name)}</div>
+      <div class="project-meta">
+        <span class="badge ${categoryBadgeClass(proj.category)}">${proj.category||'—'}</span>
+        <span class="badge ${priorityBadgeClass(proj.priority)}">${proj.priority||'Unassigned'}</span>
+        <span class="badge ${statusBadgeClass(proj.status)}">${proj.status||'—'}</span>
+        <div class="progress-bar-wrap">
+          <div class="progress-label"><span>Progress</span><span>${pct}%</span></div>
+          <div class="progress-bar"><div class="progress-fill ${fillClass}" style="width:${pct}%"></div></div>
+        </div>
+        <button class="btn btn-ghost btn-sm btn-icon" onclick="event.stopPropagation();openEditProjectModal('${proj.id}')" title="Edit">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        </button>
+      </div>
+      <svg class="chevron" data-proj-expand="${proj.id}" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="project-card-body">
+      <div class="project-fields-grid">
+        <div class="field-group"><label>Target Start</label><div class="val">${fmtDate(proj.targetStart)}</div></div>
+        <div class="field-group"><label>Actual Start</label><div class="val">${fmtDate(proj.actualStart)}</div></div>
+        <div class="field-group"><label>Target Due</label><div class="val">${fmtDate(proj.targetDue)}</div></div>
+        <div class="field-group"><label>Actual Completion</label><div class="val">${fmtDate(proj.actualCompletion)}</div></div>
+      </div>
+      ${teamHtml ? `<div class="mb-12"><div class="section-title">Team</div><div class="team-chips">${teamHtml}</div></div>` : ''}
+      ${proj.comments ? `<div class="mb-12"><div class="section-title">Comments</div><p style="font-size:13px;color:var(--eq-muted)">${escHtml(proj.comments)}</p></div>` : ''}
+
+      <div class="section-title">Action Items</div>
+      <div class="action-items-list" id="ai-list-${proj.id}">
+        ${aiHtml || '<p class="text-muted text-sm" style="margin-bottom:8px">No action items yet.</p>'}
+      </div>
+      <button class="add-row-btn" onclick="openNewAIModal('${proj.id}')">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        Add Action Item
+      </button>
+    </div>
+  </div>`;
+}
+
+function renderActionItem(projId, ai) {
+  const pct = computeAIProgress(ai);
+  const fillClass = pct >= 75 ? 'pct-high' : pct >= 40 ? 'pct-mid' : 'pct-low';
+  const nsHtml = (ai.nextSteps||[]).map(ns => renderNextStep(projId, ai.id, ns)).join('');
+  return `
+  <div class="action-item-row" id="airow-${ai.id}">
+    <div class="action-item-header">
+      <div class="ai-goal">${escHtml(ai.goal)}</div>
+      <div class="action-item-meta">
+        ${ai.deadline ? `<span style="font-size:11px;color:var(--eq-muted)">⏱ ${fmtDate(ai.deadline)}</span>` : ''}
+        <span class="badge ${statusBadgeClass(ai.status)}">${ai.status}</span>
+        <div style="min-width:100px">
+          <div class="progress-label"><span>Steps</span><span>${pct}%</span></div>
+          <div class="progress-bar"><div class="progress-fill ${fillClass}" style="width:${pct}%"></div></div>
+        </div>
+        <button class="btn btn-ghost btn-sm btn-icon" onclick="openEditAIModal('${projId}','${ai.id}')" title="Edit">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        </button>
+        <button class="btn btn-danger btn-sm btn-icon" onclick="deleteActionItem('${projId}','${ai.id}')" title="Delete">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M3 6h18M19 6l-1 14H6L5 6M10 11v6M14 11v6M9 6V4h6v2"/></svg>
+        </button>
+        <button class="ai-expand-btn" onclick="toggleNS('${ai.id}')">Next Steps (${(ai.nextSteps||[]).length}) ▾</button>
+      </div>
+    </div>
+    ${ai.deliverables ? `<div style="font-size:12px;color:var(--eq-muted);margin-top:5px">📋 ${escHtml(ai.deliverables)}</div>` : ''}
+    <div class="next-steps-list" id="ns-list-${ai.id}">
+      ${nsHtml || '<p class="text-muted text-sm" style="margin-bottom:6px">No next steps yet.</p>'}
+      <button class="add-row-btn" style="margin-top:4px" onclick="openNewNSModal('${projId}','${ai.id}')">
+        <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        Add Next Step
+      </button>
+    </div>
+  </div>`;
+}
+
+function renderNextStep(projId, aiId, ns) {
+  const fus = ns.followUps || [];
+  const total = fus.length;
+  const done = fus.filter(f=>f.status==='Completed').length;
+  const pct = computeNSProgress(ns);
+  const fillColor = pct===100 ? 'var(--eq-green)' : pct>50 ? 'var(--eq-blue)' : pct>0 ? 'var(--eq-orange)' : 'var(--eq-border)';
+
+  const fuTimelineHtml = fus.map((fu, i) => `
+  <div class="fu-item fu-${fu.status.toLowerCase().replace(' ','-')}">
+    <div class="fu-item-header">
+      <span class="fu-date">#${i+1} · ${fmtDate(fu.date)}</span>
+      <span class="badge ${statusBadgeClass(fu.status)}" style="font-size:10px">${fu.status}</span>
+    </div>
+    <div class="fu-text">${escHtml(fu.text)}</div>
+  </div>`).join('');
+
+  return `
+  <div class="ns-row" id="nsrow-${ns.id}" style="flex-direction:column;align-items:stretch">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <div class="ns-date">${fmtDate(ns.date)}</div>
+      <div class="ns-desc" style="flex:1">${escHtml(ns.desc)}</div>
+      <span class="badge ${statusBadgeClass(ns.status)}">${ns.status}</span>
+      ${total ? `<button class="fu-toggle-btn" onclick="toggleFU('${ns.id}')">💬 ${total} comment${total!==1?'s':''}</button>` : ''}
+      <button class="btn btn-ghost btn-sm btn-icon" onclick="openEditNSModal('${projId}','${aiId}','${ns.id}')" title="Edit">
+        <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      </button>
+      <button class="btn btn-danger btn-sm btn-icon" onclick="deleteNextStep('${projId}','${aiId}','${ns.id}')" title="Delete">
+        <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M3 6h18M19 6l-1 14H6L5 6M10 11v6M14 11v6M9 6V4h6v2"/></svg>
+      </button>
+    </div>
+    ${total ? `
+    <div class="ns-progress-mini">
+      <div class="progress-bar" style="flex:1;height:4px">
+        <div class="progress-fill" style="width:${pct}%;background:${fillColor};height:4px"></div>
+      </div>
+      <span>${done}/${total} · ${pct}%</span>
+    </div>` : ''}
+    <div class="ns-followups" id="fu-list-${ns.id}">
+      <div class="fu-timeline">
+        ${fuTimelineHtml || '<p style="font-size:11px;color:var(--eq-muted)">No follow-up comments yet.</p>'}
+      </div>
+      <button class="add-row-btn" style="margin-top:8px;font-size:11px" onclick="openEditNSModal('${projId}','${aiId}','${ns.id}')">
+        <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        Add follow-up comment
+      </button>
+    </div>
+  </div>`;
+}
+
+function toggleProject(id) {
+  const card = document.getElementById('pcard-' + id);
+  card?.classList.toggle('expanded');
+}
+
+function toggleNS(aiId) {
+  const row = document.getElementById('airow-' + aiId);
+  row?.classList.toggle('ns-open');
+}
+
+function toggleFU(nsId) {
+  const el = document.getElementById('nsrow-' + nsId);
+  el?.classList.toggle('fu-open');
+}
+
+// ============================================================
+// KANBAN
+// ============================================================
+let kanbanFilters = { project: '', category: '' };
+
+function updateKanbanFilters() {
+  const sel = document.getElementById('kanban-project-filter');
+  if (!sel) return;
+  const current = sel.value;
+  sel.innerHTML = '<option value="">All Projects</option>';
+  state.projects.forEach(p => {
+    const opt = document.createElement('option');
+    opt.value = p.id; opt.textContent = p.name;
+    if (p.id === current) opt.selected = true;
+    sel.appendChild(opt);
+  });
+}
+
+function filterKanban(key, val) {
+  kanbanFilters[key] = val;
+  renderKanban();
+}
+
+function renderKanban() {
+  const board = document.getElementById('kanban-board');
+  if (!board) return;
+
+  // Collect all action items
+  let items = [];
+  state.projects.forEach(proj => {
+    checkDelayed(proj);
+    (proj.actionItems||[]).forEach(ai => {
+      if (kanbanFilters.project && proj.id !== kanbanFilters.project) return;
+      if (kanbanFilters.category && proj.category !== kanbanFilters.category) return;
+      items.push({ ...ai, projId: proj.id, projName: proj.name, projCat: proj.category });
+    });
+  });
+
+  const columns = [
+    { key: 'Not Started', label: 'Not Started', color: '#6d28d9', icon: '○' },
+    { key: 'Pending',     label: 'Pending',     color: '#d97706', icon: '◑' },
+    { key: 'In Progress', label: 'In Progress', color: '#1d4ed8', icon: '▶' },
+    { key: 'Delayed',     label: 'Delayed',     color: '#b91c1c', icon: '⚠' },
+    { key: 'Completed',   label: 'Completed',   color: '#15803d', icon: '✓' },
+  ];
+
+  board.innerHTML = columns.map(col => {
+    const colItems = items.filter(ai => {
+      let s = ai.status;
+      if (!s || s === 'Pending') s = 'Pending';
+      // map "not started" if no status
+      if (!ai.status) s = 'Not Started';
+      return s === col.key;
+    }).sort((a,b) => {
+      if (!a.deadline && !b.deadline) return 0;
+      if (!a.deadline) return 1;
+      if (!b.deadline) return -1;
+      return new Date(a.deadline) - new Date(b.deadline);
+    });
+
+    const cardsHtml = colItems.map(ai => {
+      const delayed = isExpired(ai.deadline) && ai.status !== 'Completed';
+      const pct = computeAIProgress(ai);
+      const nsHtml = (ai.nextSteps||[]).slice(0,4).map(ns => {
+        const fuTotal = (ns.followUps||[]).length;
+        const fuDone = (ns.followUps||[]).filter(f=>f.status==='Completed').length;
+        const nsPct = computeNSProgress(ns);
+        const fillColor = nsPct===100?'var(--eq-green)':nsPct>0?'var(--eq-blue)':'var(--eq-border)';
+        return `<div class="ns-mini-item">
+          <span class="badge ${statusBadgeClass(ns.status)}" style="font-size:9px;padding:1px 5px">${ns.status}</span>
+          <span style="flex:1">${escHtml(ns.desc)}</span>
+          ${fuTotal ? `<span style="font-size:9px;color:var(--eq-muted);white-space:nowrap">💬 ${fuDone}/${fuTotal}</span>` : ''}
+        </div>`;
+      }).join('');
+      return `
+      <div class="kanban-card${delayed?' delayed-card':''}">
+        <div class="kc-title">${escHtml(ai.goal)}</div>
+        <div class="kc-project">${escHtml(ai.projName)} · <span class="badge ${categoryBadgeClass(ai.projCat)}" style="font-size:9px">${ai.projCat||''}</span></div>
+        <div class="kc-meta">
+          ${ai.deadline ? `<div class="kc-deadline">
+            <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            ${fmtDate(ai.deadline)}
+          </div>` : ''}
+          <div style="margin-left:auto">
+            <div class="progress-label" style="font-size:10px;margin-bottom:2px"><span></span><span>${pct}%</span></div>
+            <div class="progress-bar" style="width:60px"><div class="progress-fill" style="width:${pct}%;background:${col.color}"></div></div>
+          </div>
+        </div>
+        ${nsHtml ? `<div class="ns-mini"><div class="ns-mini-title">Next Steps</div>${nsHtml}</div>` : ''}
+      </div>`;
+    }).join('');
+
+    return `
+    <div class="kanban-col">
+      <div class="kanban-col-header" style="border-bottom:2px solid ${col.color}20">
+        <span style="color:${col.color};font-size:15px">${col.icon}</span>
+        <span class="col-title" style="color:${col.color}">${col.label}</span>
+        <span class="col-count">${colItems.length}</span>
+      </div>
+      <div class="kanban-cards">
+        ${cardsHtml || '<p style="font-size:12px;color:var(--eq-muted);text-align:center;padding:20px">No items</p>'}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+let dashPriorityFilter = 'all';
+
+function setDashPriority(val, el) {
+  dashPriorityFilter = val;
+  document.querySelectorAll('.dash-filter-bar .filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  // Apply priority-specific accent color to active chip
+  const colors = { High:'#E03C3C', Medium:'#E8A020', Low:'#22C55E', Unassigned:'#6b7280', all: null };
+  if (colors[val]) {
+    el.style.background = colors[val];
+    el.style.borderColor = colors[val];
+  }
+  document.querySelectorAll('.dash-filter-bar .filter-chip:not(.active)').forEach(c => {
+    c.style.background = ''; c.style.borderColor = '';
+  });
+  renderDashboard();
+}
+
+function refreshDashboard() { renderDashboard(); }
+
+function renderDashboard() {
+  const el = document.getElementById('dashboard-content');
+  if (!el) return;
+  state.projects.forEach(checkDelayed);
+
+  // Apply priority filter
+  const allProjs = state.projects;
+  const projs = dashPriorityFilter === 'all'
+    ? allProjs
+    : allProjs.filter(p => (p.priority || 'Unassigned') === dashPriorityFilter);
+
+  const total = projs.length;
+
+  // Priority counts (always from all projects for donut)
+  const priority = { High:0, Medium:0, Low:0, Unassigned:0 };
+  allProjs.forEach(p => { const k = p.priority||'Unassigned'; priority[k] = (priority[k]||0)+1; });
+
+  // Status counts (filtered)
+  const statusCount = { 'Not Started':0, 'In Progress':0, 'On Hold':0, 'Completed':0 };
+  projs.forEach(p => { const k = p.status||'Not Started'; statusCount[k] = (statusCount[k]||0)+1; });
+
+  // Category counts (filtered)
+  const CATS = ['Compensation','Employee Experience','Talent Acquisition','Learning and Development'];
+  const cats = {}; CATS.forEach(c => cats[c] = 0);
+  projs.forEach(p => { if(p.category && cats[p.category]!==undefined) cats[p.category]++; });
+
+  const catColors = {
+    'Compensation': '#6d28d9',
+    'Employee Experience': '#db2777',
+    'Talent Acquisition': '#059669',
+    'Learning and Development': '#d97706',
+  };
+
+  // Project health (filtered)
+  function getHealth(proj) {
+    const pct = computeProjectProgress(proj);
+    const overdue = proj.targetDue && isExpired(proj.targetDue) && proj.status !== 'Completed';
+    if (proj.status === 'Completed') return 'On Track';
+    if (overdue && pct < 25) return 'Critical';
+    if (overdue || pct < 25) return 'Off Track';
+    if (pct < 60) return 'At Risk';
+    return 'On Track';
+  }
+  const healthColors = { 'On Track':'#22C55E','At Risk':'#F97316','Off Track':'#E03C3C','Critical':'#7c3aed' };
+  const healthBg    = { 'On Track':'#dcfce7','At Risk':'#ffedd5','Off Track':'#fee2e2','Critical':'#ede9fe' };
+  const health = { 'On Track':0,'At Risk':0,'Off Track':0,'Critical':0 };
+  projs.forEach(p => { const h = getHealth(p); health[h]++; });
+
+  // Category progress (filtered)
+  const catProgress = {};
+  CATS.forEach(c => {
+    const cp = projs.filter(p=>p.category===c);
+    catProgress[c] = cp.length ? Math.round(cp.reduce((s,p)=>s+computeProjectProgress(p),0)/cp.length) : 0;
+  });
+
+  const allAI = projs.flatMap(p=>p.actionItems||[]);
+  const completedAI = allAI.filter(a=>a.status==='Completed').length;
+  const delayedAI   = allAI.filter(a=>a.status==='Delayed').length;
+
+  const filterLabel = dashPriorityFilter === 'all' ? 'All Priorities' : `Priority: ${dashPriorityFilter}`;
+
+  // Build category detail cards HTML
+  const catDetailCards = CATS.map(cat => {
+    const catProjs = projs.filter(p=>p.category===cat);
+    if (!catProjs.length) return `
+    <div class="cat-detail-card" style="opacity:.5">
+      <div class="cat-detail-card-header" style="cursor:default">
+        <div class="cat-stripe" style="background:${catColors[cat]}"></div>
+        <div class="cat-header-info">
+          <div class="cat-name">${cat}</div>
+          <div class="cat-meta">No projects match current filter</div>
+        </div>
+      </div>
+    </div>`;
+
+    const avgPct = catProgress[cat];
+    const barFill = avgPct >= 75 ? 'var(--eq-green)' : avgPct >= 40 ? 'var(--eq-blue)' : 'var(--eq-orange)';
+    const catComplete = catProjs.filter(p=>p.status==='Completed').length;
+    const catInProg   = catProjs.filter(p=>p.status==='In Progress').length;
+    const catDelayed  = catProjs.filter(p=>{
+      return p.targetDue && isExpired(p.targetDue) && p.status!=='Completed';
+    }).length;
+
+    const projectRows = catProjs.map(proj => {
+      const pct = computeProjectProgress(proj);
+      const hLabel = getHealth(proj);
+      const hColor = healthColors[hLabel];
+      const hBg = healthBg[hLabel];
+      const pfill = pct >= 75 ? '#22C55E' : pct >= 40 ? '#1A56DB' : '#F97316';
+      const team = (proj.teamMembers||[]).slice(0,3).join(', ') + ((proj.teamMembers||[]).length>3?' +more':'');
+      const aiTotal = (proj.actionItems||[]).length;
+      const aiDone  = (proj.actionItems||[]).filter(a=>a.status==='Completed').length;
+      return `
+      <tr>
+        <td>
+          <div class="proj-row-name">${escHtml(proj.name)}</div>
+          ${team ? `<div class="proj-row-team">👥 ${escHtml(team)}</div>` : ''}
+        </td>
+        <td><span class="badge ${priorityBadgeClass(proj.priority)}">${proj.priority||'Unassigned'}</span></td>
+        <td><span class="badge ${statusBadgeClass(proj.status)}">${proj.status||'—'}</span></td>
+        <td>
+          <div class="inline-bar">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width:${pct}%;background:${pfill}"></div>
+            </div>
+            <span class="pct" style="color:${pfill}">${pct}%</span>
+          </div>
+        </td>
+        <td style="font-size:12px;color:var(--eq-muted);white-space:nowrap">${aiDone}/${aiTotal} items</td>
+        <td style="text-align:right">
+          <span class="health-pill" style="background:${hBg};color:${hColor}">
+            <span style="width:6px;height:6px;border-radius:50%;background:${hColor};display:inline-block;flex-shrink:0"></span>
+            ${hLabel}
+          </span>
+        </td>
+      </tr>`;
+    }).join('');
+
+    return `
+    <div class="cat-detail-card" id="catcard-${cat.replace(/\s/g,'_')}">
+      <div class="cat-detail-card-header" onclick="toggleCatCard('${cat.replace(/\s/g,'_')}')">
+        <div class="cat-stripe" style="background:${catColors[cat]}"></div>
+        <div class="cat-header-info">
+          <div class="cat-name">${cat}</div>
+          <div class="cat-meta">${catProjs.length} project${catProjs.length!==1?'s':''} · ${catComplete} completed · ${catInProg} in progress${catDelayed?` · <span style="color:var(--eq-red);font-weight:600">${catDelayed} overdue</span>`:''}</div>
+        </div>
+        <div class="cat-header-stats">
+          <div class="cat-stat">
+            <div class="cs-val" style="color:${catColors[cat]}">${catProjs.length}</div>
+            <div class="cs-lbl">Projects</div>
+          </div>
+          <div class="cat-stat">
+            <div class="cs-val" style="color:var(--eq-green)">${catComplete}</div>
+            <div class="cs-lbl">Done</div>
+          </div>
+          <div class="cat-avg-bar">
+            <div class="progress-bar" style="height:8px">
+              <div class="progress-fill" style="width:${avgPct}%;background:${barFill};height:8px"></div>
+            </div>
+            <span class="pct-text" style="color:${barFill}">${avgPct}%</span>
+          </div>
+        </div>
+        <svg class="chevron" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="cat-detail-body">
+        <table class="proj-row-table">
+          <thead>
+            <tr>
+              <th>Project</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th style="min-width:160px">Progress</th>
+              <th>Action Items</th>
+              <th style="text-align:right">Health</th>
+            </tr>
+          </thead>
+          <tbody>${projectRows}</tbody>
+        </table>
+      </div>
+    </div>`;
+  }).join('');
+
+  el.innerHTML = `
+  <!-- KPI Row -->
+  <div class="dashboard-grid" style="margin-bottom:20px">
+    <div class="stat-card">
+      <div class="sc-label">Total Projects <span style="font-weight:400;font-size:10px">(${filterLabel})</span></div>
+      <div class="sc-value">${total}</div>
+      <div class="sc-sub">${statusCount['In Progress']} in progress</div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-label">Action Items</div>
+      <div class="sc-value">${allAI.length}</div>
+      <div class="sc-sub">${completedAI} completed · ${delayedAI} delayed</div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-label">Completed</div>
+      <div class="sc-value" style="color:var(--eq-green)">${statusCount['Completed']}</div>
+      <div class="sc-sub">${total ? Math.round((statusCount['Completed']/total)*100) : 0}% completion rate</div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-label">On Hold</div>
+      <div class="sc-value" style="color:var(--eq-muted)">${statusCount['On Hold']}</div>
+      <div class="sc-sub">${statusCount['Not Started']} not started</div>
+    </div>
+  </div>
+
+  <!-- Row 2: Priority donut + Health -->
+  <div class="dashboard-row" style="margin-bottom:20px">
+    <div class="chart-card">
+      <h3>Priority <span>Breakdown</span> <span style="font-size:11px;font-family:var(--font-body);color:var(--eq-muted);font-weight:400">(all projects)</span></h3>
+      <div class="donut-wrap">
+        ${renderDonut([
+          { label:'High',       val: priority.High,       color:'#E03C3C' },
+          { label:'Medium',     val: priority.Medium,     color:'#E8A020' },
+          { label:'Low',        val: priority.Low,        color:'#22C55E' },
+          { label:'Unassigned', val: priority.Unassigned, color:'#9ca3af' },
+        ])}
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>Project <span>Health</span></h3>
+      <div class="health-list">
+        ${Object.entries(health).map(([label,count]) => `
+        <div class="health-row">
+          <span class="legend-dot" style="background:${healthColors[label]};width:12px;height:12px;border-radius:50%;flex-shrink:0"></span>
+          <div class="hr-label">${label}</div>
+          <div class="hr-bar"><div class="hr-fill" style="width:${total?Math.round((count/total)*100):0}%;background:${healthColors[label]}"></div></div>
+          <div class="hr-count" style="color:${healthColors[label]}">${count}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>
+
+  <!-- Category Summary header -->
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+    <h2 style="font-family:var(--font-display);font-size:20px">Categories <span style="color:var(--eq-blue)">— Projects & Progress</span></h2>
+    <span style="font-size:12px;color:var(--eq-muted);padding:3px 10px;background:var(--eq-surface);border:1px solid var(--eq-border);border-radius:20px">${filterLabel}</span>
+    <button class="btn btn-ghost btn-sm" onclick="expandAllCats()" style="margin-left:auto">Expand all</button>
+    <button class="btn btn-ghost btn-sm" onclick="collapseAllCats()">Collapse all</button>
+  </div>
+
+  <!-- Category Detail Cards -->
+  ${catDetailCards}`;
+}
+
+function toggleCatCard(catKey) {
+  document.getElementById('catcard-' + catKey)?.classList.toggle('cat-open');
+}
+function expandAllCats() {
+  document.querySelectorAll('.cat-detail-card').forEach(c => c.classList.add('cat-open'));
+}
+function collapseAllCats() {
+  document.querySelectorAll('.cat-detail-card').forEach(c => c.classList.remove('cat-open'));
+}
+
+function renderDonut(segments) {
+  const total = segments.reduce((s,seg) => s + seg.val, 0) || 1;
+  const r = 60, cx = 70, cy = 70;
+  const circumference = 2 * Math.PI * r;
+  let offset = 0;
+  const slices = segments.map(seg => {
+    const pct = seg.val / total;
+    const dash = pct * circumference;
+    const slice = { ...seg, dash, offset };
+    offset += dash;
+    return slice;
+  });
+  const svgSlices = slices.map(s =>
+    `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.color}" stroke-width="22"
+      stroke-dasharray="${s.dash} ${circumference - s.dash}"
+      stroke-dashoffset="${-(s.offset - circumference * 0.25)}"
+      transform="rotate(-90 ${cx} ${cy})"
+    />`
+  ).join('');
+  const legendHtml = segments.map(s =>
+    `<div class="legend-item"><span class="legend-dot" style="background:${s.color}"></span><span>${s.label}</span><span class="legend-val">${s.val}</span></div>`
+  ).join('');
+  return `
+  <svg class="donut-svg" width="140" height="140" viewBox="0 0 140 140">
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#f3f4f6" stroke-width="22"/>
+    ${svgSlices}
+    <text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="middle" font-family="DM Serif Display,serif" font-size="22" fill="#1A2340">${total}</text>
+    <text x="${cx}" y="${cy+18}" text-anchor="middle" font-size="10" fill="#6B7590">Total</text>
+  </svg>
+  <div class="donut-legend">${legendHtml}</div>`;
+}
+
+// ============================================================
+// FIREBASE
+// ============================================================
+function openFirebaseModal() {
+  const cfg = state.firebaseConfig || {};
+  ['apikey','authdomain','projectid','storagebucket','senderid','appid'].forEach(k => {
+    const el = document.getElementById('fb-' + k);
+    if (el) el.value = cfg[k] || '';
+  });
+  openModal('modal-firebase');
+}
+
+async function saveFirebaseConfig() {
+  const config = {
+    apiKey:            document.getElementById('fb-apikey').value.trim(),
+    authDomain:        document.getElementById('fb-authdomain').value.trim(),
+    projectId:         document.getElementById('fb-projectid').value.trim(),
+    storageBucket:     document.getElementById('fb-storagebucket').value.trim(),
+    messagingSenderId: document.getElementById('fb-senderid').value.trim(),
+    appId:             document.getElementById('fb-appid').value.trim(),
+  };
+  if (!config.apiKey || !config.projectId) { alert('API Key and Project ID are required.'); return; }
+  state.firebaseConfig = config;
+  saveState();
+  const ok = await window.loadFirebase(config);
+  if (ok) {
+    updateFirebaseUI(true);
+    await loadFromFirestore();
+    closeModal('modal-firebase');
+    alert('✅ Connected to Firebase! Data synced.');
+  } else {
+    alert('❌ Failed to connect. Check credentials.');
+  }
+}
+
+function updateFirebaseUI(connected) {
+  const dot = document.getElementById('fb-status-dot');
+  const text = document.getElementById('fb-status-text');
+  const status = document.getElementById('fb-connection-status');
+  const connText = document.getElementById('fb-conn-text');
+  if (connected) {
+    dot.style.background = '#16a34a';
+    text.textContent = 'Firebase connected';
+    if(status) { status.className = 'connection-status connected'; connText.textContent = 'Connected to Firebase — cloud sync active'; }
+  } else {
+    dot.style.background = '#d97706';
+    text.textContent = 'Not connected';
+    if(status) { status.className = 'connection-status disconnected'; connText.textContent = 'Not connected — using local storage'; }
+  }
+}
+
+// ============================================================
+// GITHUB
+// ============================================================
+function openGithubModal() { openModal('modal-github'); }
+
+async function syncToGithub() {
+  const token = document.getElementById('gh-token').value.trim();
+  const desc = document.getElementById('gh-gist-desc').value.trim();
+  if (!token) { alert('GitHub token required.'); return; }
+  const data = JSON.stringify(state.projects, null, 2);
+  try {
+    const res = await fetch('https://api.github.com/gists', {
+      method: 'POST',
+      headers: { 'Authorization': `token ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        description: desc || 'Equisoft PM Export',
+        public: false,
+        files: { 'equisoft-pm-export.json': { content: data } }
+      })
+    });
+    const gist = await res.json();
+    if (gist.html_url) {
+      closeModal('modal-github');
+      alert(`✅ Exported to GitHub!\n\n${gist.html_url}`);
+    } else {
+      alert('❌ Export failed. Check token permissions.');
+    }
+  } catch(e) {
+    alert('❌ Network error: ' + e.message);
+  }
+}
+
+// ============================================================
+// MODAL HELPERS
+// ============================================================
+function openModal(id) {
+  document.getElementById(id)?.classList.add('open');
+}
+function closeModal(id) {
+  document.getElementById(id)?.classList.remove('open');
+}
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => { if(e.target === overlay) overlay.classList.remove('open'); });
+});
+
+// ============================================================
+// ESCAPE HTML
+// ============================================================
+function escHtml(str) {
+  if (!str) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ============================================================
+// INIT
+// ============================================================
+loadState();
+renderProjects();
+
+// If firebase config saved, auto-connect
+if (state.firebaseConfig?.apiKey) {
+  window.loadFirebase(state.firebaseConfig).then(ok => {
+    if (ok) {
+      updateFirebaseUI(true);
+      loadFromFirestore();
+    }
+  });
+}
+
+// Demo seed data if empty
+if (!state.projects.length) {
+  const demo = [
+    {
+      id: uid(), name: 'Annual Compensation Review 2025', category: 'Compensation',
+      teamMembers: ['Sophie Martin', 'Jean-Pierre Caron'], priority: 'High',
+      status: 'In Progress', targetStart: '2025-01-15', actualStart: '2025-01-20',
+      targetDue: '2025-06-30', actualCompletion: '',
+      comments: 'Coordinating with Finance and HR leaders.',
+      createdAt: Date.now(),
+      actionItems: [
+        {
+          id: uid(), goal: 'Benchmark compensation data', deliverables: 'Market survey report',
+          deadline: '2025-03-15', status: 'Completed',
+          nextSteps: [
+            { id: uid(), desc: 'Gather external data sources', date: '2025-01-22', status: 'Completed' },
+            { id: uid(), desc: 'Analyze peer companies', date: '2025-02-10', status: 'Completed' },
+          ]
+        },
+        {
+          id: uid(), goal: 'Develop salary bands', deliverables: 'Updated salary bands deck',
+          deadline: '2025-05-01', status: 'In Progress',
+          nextSteps: [
+            { id: uid(), desc: 'Draft initial bands', date: '2025-03-20', status: 'Completed' },
+            { id: uid(), desc: 'Get VP sign-off', date: '2025-04-05', status: 'In Progress' },
+          ]
+        },
+      ]
+    },
+    {
+      id: uid(), name: 'Employee Engagement Survey', category: 'Employee Experience',
+      teamMembers: ['Marie-Claude Gagnon'], priority: 'Medium',
+      status: 'Not Started', targetStart: '2025-05-01', actualStart: '',
+      targetDue: '2025-08-31', actualCompletion: '',
+      comments: 'Annual pulse survey initiative.',
+      createdAt: Date.now() - 1000,
+      actionItems: [
+        {
+          id: uid(), goal: 'Design survey questions', deliverables: 'Question bank document',
+          deadline: '2025-05-20', status: 'Pending',
+          nextSteps: [
+            { id: uid(), desc: 'Review past survey results', date: '2025-05-01', status: 'Pending' },
+          ]
+        }
+      ]
+    },
+    {
+      id: uid(), name: 'Graduate Recruitment Program', category: 'Talent Acquisition',
+      teamMembers: ['Alex Nguyen', 'Priya Singh'], priority: 'High',
+      status: 'In Progress', targetStart: '2025-02-01', actualStart: '2025-02-01',
+      targetDue: '2025-07-15', actualCompletion: '',
+      comments: 'Target 20 new graduates across engineering and finance.',
+      createdAt: Date.now() - 2000,
+      actionItems: []
+    },
+    {
+      id: uid(), name: 'Leadership Development Track', category: 'Learning and Development',
+      teamMembers: ['Rachel Torres'], priority: 'Low',
+      status: 'On Hold', targetStart: '2025-04-01', actualStart: '',
+      targetDue: '2025-12-31', actualCompletion: '',
+      comments: 'Pending budget approval for external facilitators.',
+      createdAt: Date.now() - 3000,
+      actionItems: []
+    },
+  ];
+  state.projects = demo;
+  saveState();
+  renderProjects();
+}
+</script>
+</body>
+</html>
